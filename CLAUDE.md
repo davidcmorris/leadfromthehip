@@ -1,4 +1,4 @@
-# Lead From The Hip — leadfromthehip.com
+# Rep Leadership — repleadership.com (formerly Lead From The Hip, leadfromthehip.com)
 
 Marketing site for a leadership development and assessment practice. Static content
 site: positioning, the method, and two paid offers. No CMS, no backend, no auth.

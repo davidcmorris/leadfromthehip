@@ -1,6 +1,4 @@
 ---
-import Logo from "./Logo.astro";
-
 interface Props {
 	currentPath?: string;
 }
@@ -18,8 +16,8 @@ const links = [
 			href="/"
 			class="flex items-center gap-2 py-2 text-ink no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol rounded-sm"
 		>
-			<Logo class="w-7 h-6 text-petrol" />
-			<span class="font-semibold tracking-tight">Lead From The Hip</span>
+			<span aria-hidden="true" class="font-mono font-medium text-petrol whitespace-pre">[ X ]</span>
+			<span class="font-semibold tracking-tight">Rep Leadership</span>
 		</a>
 		<ul class="flex items-center gap-6 flex-wrap">
 			{links.map((link) => (
