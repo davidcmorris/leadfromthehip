@@ -4,19 +4,74 @@ import Hero from "../components/Hero.astro";
 import SectionHeader from "../components/SectionHeader.astro";
 import RepCard from "../components/RepCard.astro";
 
-const exercises = [
-	{ href: "#exercise-01", label: "Exercise 01: Name what's getting in your way" },
-	{ href: "#exercise-02", label: "Exercise 02: Ask for feedback" },
-	{ href: "#exercise-03", label: "Exercise 03: Challenge your thinking" },
+const link =
+	"text-petrol underline hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol";
+
+const steps = [
+	{
+		id: "record",
+		name: "Record",
+		when: "All day",
+		line: "Log what happens in a few words: notes, actions, moods and events.",
+	},
+	{
+		id: "reflect",
+		name: "Reflect",
+		when: "Evening · 5 min",
+		line: "Read the page back and sort it into thinking, feeling and doing. Work through any feeling that's still bothering you.",
+	},
+	{
+		id: "refine",
+		name: "Refine",
+		when: "Evening · 3 min",
+		line: "Write one line each: what to stop, what to start, what to continue.",
+	},
+	{
+		id: "respond",
+		name: "Respond",
+		when: "Weekly · 15 min",
+		line: "Check your goal, count the days you did the new behavior, and set next week's actions. Once a month, ask others what they see.",
+	},
+];
+
+const entries = [
+	{ type: "Notes", example: "The team caught the error before I did." },
+	{ type: "Actions", example: "Send the draft back without fixing it." },
+	{ type: "Moods", example: "Frustrated when the report came back late." },
+	{ type: "Events", example: "Project meeting at ten." },
+];
+
+const sorted = [
+	{ type: "Thinking", example: "They should have caught that." },
+	{ type: "Feeling", example: "Frustrated when the report came back late." },
+	{ type: "Doing", example: "Fixed it myself before the meeting." },
+];
+
+const review = [
+	{
+		label: "Stop",
+		question: "Where did I fall short, and what did I tell myself?",
+		example: "Took the report back and fixed it myself. Told myself it was faster.",
+	},
+	{
+		label: "Start",
+		question: "What will I do different next time?",
+		example: "Send it back with one clear note on what needs fixing.",
+	},
+	{
+		label: "Continue",
+		question: "What went well?",
+		example: "Let the team run the project meeting.",
+	},
 ];
 ---
 <BaseLayout
 	title="Rep Leadership — less knowing, more doing"
-	description="Three concrete exercises for building a daily habit of leadership feedback, before you ever pick up a book, a course, or an assessment. For anyone who leads a team."
+	description="One daily practice for leaders, in four steps: record, reflect, refine and respond. About ten minutes a day, in one journal. For anyone who leads a team."
 >
 	<Hero
 		standfirst="Knowledge is cheap. Behavior is everything. Pick the one behavior that actually costs you, and practice it daily until it becomes a habit. Not until you get it right — until you can't get it wrong."
-		primaryCta={{ label: "Start with Exercise 01 ↓", href: "#exercise-01" }}
+		primaryCta={{ label: "Start with Record ↓", href: "#record" }}
 	>
 		Less knowing,<br />
 		<span class="accent">more doing.</span>
@@ -57,19 +112,15 @@ const exercises = [
 			lands with other people, and practicing something different.
 		</p>
 		<p class="text-ink measure mt-4">
-			The three exercises below cover those three parts, one each. Start with
-			Exercise 01 — about ten minutes a day, and the easiest way in. Then add
-			Exercise 02 or 03, depending on what you're working on.
+			The practice below covers all three parts, on one journal page a day, in about
+			ten minutes.
 		</p>
-		<nav aria-label="Exercises" class="mt-4">
+		<nav aria-label="Steps" class="mt-4">
 			<ul class="flex flex-col md:flex-row md:flex-wrap gap-x-8">
-				{exercises.map((exercise) => (
+				{steps.map((step) => (
 					<li>
-						<a
-							href={exercise.href}
-							class="inline-block py-2 text-petrol underline underline-offset-4 hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol rounded-sm"
-						>
-							{exercise.label}
+						<a href={`#${step.id}`} class={`inline-block py-2 underline-offset-4 rounded-sm ${link}`}>
+							{step.name}
 						</a>
 					</li>
 				))}
@@ -77,131 +128,220 @@ const exercises = [
 		</nav>
 	</section>
 
-	<div class="bg-petrol-soft/60 border-t border-rule">
-	<section id="exercise-01" class="max-w-[1080px] mx-auto px-6 py-12">
+	<section class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
 		<SectionHeader
-			exercise="01"
-			title="Name what's getting in your way. Then act on it."
-			lede="You can't act on what you can't put your finger on. Notice it daily, then turn the patterns into a monthly intention statement."
+			title="One practice. Four steps."
+			lede="About ten minutes a day and fifteen once a week. All of it happens in one journal."
+		/>
+		<ol class="grid grid-cols-1 md:grid-cols-4 gap-4">
+			{steps.map((step) => (
+				<li class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-2">
+					<p class="eyebrow text-muted">{step.when}</p>
+					<h3 class="text-lg">
+						<a href={`#${step.id}`} class={link}>{step.name}</a>
+					</h3>
+					<p class="text-ink text-base">{step.line}</p>
+				</li>
+			))}
+		</ol>
+		<p class="text-muted text-sm mt-4 measure">
+			Record, Reflect, Refine and Respond come from Ryder Carroll, author of <cite>The Bullet Journal Method</cite>. The goal and scoreboard in Respond are
+			adapted from <cite>The 4 Disciplines of Execution</cite>.
+		</p>
+	</section>
+
+	<div class="bg-petrol-soft/60 border-t border-rule">
+	<section id="record" class="max-w-[1080px] mx-auto px-6 py-12">
+		<span id="exercise-01" aria-hidden="true"></span>
+		<SectionHeader
+			eyebrow="Step 1 · All day"
+			title="Record what happens."
+			lede="You can't act on what you can't put your finger on."
+		/>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+			<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3">
+				<p class="eyebrow text-muted">Morning · 1 min</p>
+				<h3 class="text-lg">Start the page with your intention</h3>
+				<p class="text-ink text-base">
+					Write your intention at the top of each page: <em>I will… so that…</em> It
+					reminds you every day what you're working on.
+				</p>
+				<blockquote class="border-l-2 border-petrol pl-4">
+					<p class="text-ink text-base">
+						I will let people finish their own work so that my team grows faster than
+						I can carry it.
+					</p>
+				</blockquote>
+				<p class="text-muted text-sm">
+					No intention yet? Write one in <a href="#respond" class={link}>Respond</a>, and
+					rewrite it once a month.
+				</p>
+			</div>
+			<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3">
+				<p class="eyebrow text-muted">All day</p>
+				<h3 class="text-lg">Log it as it happens</h3>
+				<p class="text-ink text-base">
+					Throughout the day, log what matters in a few words, while it's fresh. Use four
+					kinds of entries, as Ryder Carroll does:
+				</p>
+				<dl class="flex flex-col gap-2">
+					{entries.map((entry) => (
+						<div class="grid grid-cols-[5.5rem_1fr] gap-x-3">
+							<dt class="eyebrow text-muted pt-1">{entry.type}</dt>
+							<dd class="text-ink text-base">{entry.example}</dd>
+						</div>
+					))}
+				</dl>
+				<p class="text-ink text-base">
+					When a thought starts running the show, pause and tell yourself:
+				</p>
+				<figure>
+					<blockquote class="pull-quote text-ink text-lg">
+						"This is just a thought, and not at all the thing it claims to represent."
+					</blockquote>
+					<figcaption class="text-muted text-sm mt-1">Adapted from Epictetus.</figcaption>
+				</figure>
+			</div>
+		</div>
+		<p class="text-muted text-base mt-6 measure">
+			In the evening, you read the page back. That's <a href="#reflect" class={link}>Reflect</a>.
+		</p>
+	</section>
+
+	<section id="reflect" class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
+		<span id="exercise-03" aria-hidden="true"></span>
+		<SectionHeader
+			eyebrow="Step 2 · Evening · 5 min"
+			title="Read the page back."
+			lede="Most of the day will look fine. Look for the feeling that stayed."
+		/>
+		<p class="text-ink measure mb-4">
+			Read what you wrote and sort it into what you thought, what you felt and what you
+			did.
+		</p>
+		<dl class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+			{sorted.map((item) => (
+				<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-2">
+					<dt class="eyebrow text-muted">{item.type}</dt>
+					<dd class="text-ink text-base">{item.example}</dd>
+				</div>
+			))}
+		</dl>
+		<p class="text-ink measure">
+			If a feeling is still bothering you, work it through the card below. Some reactions
+			happen faster than you can think: frustration, defensiveness, the urge to jump in.
+			The card slows the moment down and replaces the reaction with one specific move. On
+			those days, add ten to fifteen minutes.
+		</p>
+		<p class="text-ink measure mt-4 mb-6">
+			The card is based on Albert Ellis's work with leaders.
+			He found they were rarely short on intelligence, business acumen, or
+			strategy — they broke down by turning a practical problem into an
+			emotional one. The card below runs his ABC model, the core of Rational
+			Emotive Behavior Therapy (REBT).
+		</p>
+		<RepCard />
+		<p class="text-muted mt-4 measure">
+			The goal isn't to feel nothing. It's to trade an emotion that takes over for
+			one you can work with: frustration for concern. No new
+			personality required. Just the same specific move, run the same way, until it
+			holds up under pressure.
+		</p>
+		<figure class="mt-8 max-w-3xl">
+			<blockquote class="border-l-2 border-petrol pl-5">
+				<p class="pull-quote text-ink text-xl md:text-2xl">"Practice, practice, practice."</p>
+			</blockquote>
+			<figcaption class="text-muted text-sm mt-2 pl-5">
+				Albert Ellis's favorite advice.
+			</figcaption>
+		</figure>
+		<p class="text-muted text-base mt-6 measure">
+			Then finish the evening with <a href="#refine" class={link}>Refine</a>.
+		</p>
+	</section>
+
+	<section id="refine" class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
+		<SectionHeader
+			eyebrow="Step 3 · Evening · 3 min"
+			title="Decide what to change."
+			lede="Reflect shows you what happened. Refine turns it into what you'll do differently."
+		/>
+		<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3 max-w-3xl">
+			<p class="eyebrow text-muted">Evening · 3 min</p>
+			<h3 class="text-lg">End-of-day review</h3>
+			<p class="text-ink text-base">Write one line each at the bottom of the page.</p>
+			<dl class="flex flex-col gap-4">
+				{review.map((line) => (
+					<div>
+						<dt class="eyebrow text-muted">{line.label}</dt>
+						<dd class="text-ink text-base">{line.question}</dd>
+						<dd class="text-muted text-sm mt-1">Example: {line.example}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+		<p class="text-muted text-base mt-6 measure">
+			Once a week, these lines become what you review in <a href="#respond" class={link}>Respond</a>.
+		</p>
+	</section>
+
+	<section id="respond" class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
+		<span id="exercise-02" aria-hidden="true"></span>
+		<SectionHeader
+			eyebrow="Step 4 · Weekly · 15 min · Monthly · 10 min"
+			title="Keep score."
+			lede="Once a week, look back at your pages and decide what to do next. Once a month, find out what others see."
 		/>
 
-		<div class="mb-8">
-			<p class="eyebrow text-muted mb-3">Every day</p>
-			<ol class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
-				<li class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-2">
-					<p class="eyebrow text-muted">Morning · 5 min</p>
-					<h3 class="text-lg">Set your intent for the day</h3>
-					<p class="text-ink text-base">
-						Start the page with your intention statement, or a short version of it. It
-						reminds you every day what you're working on.
-					</p>
-					<p class="text-muted text-sm">
-						No statement yet? Draft one with the formula under Every month, and rewrite it
-						at the end of the month.
-					</p>
-				</li>
-				<li class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-2">
-					<p class="eyebrow text-muted">All day</p>
-					<h3 class="text-lg">Stay in the present</h3>
-					<p class="text-ink text-base">
-						Throughout the day, log important tasks, events, thoughts and emotions on
-						your page in a few words, while they're fresh.
-					</p>
-					<p class="text-ink text-base">
-						When a thought starts running the show, pause and tell yourself:
-					</p>
-					<figure>
-						<blockquote class="pull-quote text-ink text-lg">
-							"This is just a thought, and not at all the thing it claims to represent."
-						</blockquote>
-						<figcaption class="text-muted text-sm mt-1">Adapted from Epictetus.</figcaption>
-					</figure>
-				</li>
-				<li class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-2">
-					<p class="eyebrow text-muted">Evening · 5 min</p>
-					<h3 class="text-lg">End-of-day review</h3>
-					<p class="text-ink text-base">Write one line each at the bottom of the page.</p>
-					<dl class="flex flex-col gap-3">
-						<div>
-							<dt class="eyebrow text-muted">Stop</dt>
-							<dd class="text-ink text-base">Where did I fall short, and what did I tell myself?</dd>
-						</div>
-						<div>
-							<dt class="eyebrow text-muted">Start</dt>
-							<dd class="text-ink text-base">What will I do different next time?</dd>
-						</div>
-						<div>
-							<dt class="eyebrow text-muted">Continue</dt>
-							<dd class="text-ink text-base">What went well?</dd>
-						</div>
-					</dl>
-				</li>
-			</ol>
+		<p class="eyebrow text-muted mb-3">Every week</p>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 			<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3">
-				<p class="eyebrow text-muted">Every week · 10 min</p>
+				<h3 class="text-lg">Your goal</h3>
+				<p class="text-ink text-base">
+					Your intention is the one goal that matters most. Under it, write the behavior
+					that moves it: something you can do, or not do, each day.
+				</p>
+				<blockquote class="border-l-2 border-petrol pl-4">
+					<p class="text-ink text-base">Send work back with a note instead of fixing it myself.</p>
+				</blockquote>
+			</div>
+			<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3">
+				<p class="eyebrow text-muted">Weekly · 15 min</p>
 				<h3 class="text-lg">Review the week</h3>
-				<ul class="list-disc pl-5 flex flex-col gap-2 text-ink text-base measure">
+				<ul class="list-disc pl-5 flex flex-col gap-2 text-ink text-base">
+					<li>Count the days you did the new behavior. That's your first number: what you do.</li>
 					<li>Circle anything that shows up under Stop three or more times.</li>
 					<li>
-						Look for an emotion that keeps coming back, and what set it off. If one does,
-						work it through <a href="#exercise-03" class="whitespace-nowrap text-petrol underline hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol">Exercise 03</a>.
+						Look for a feeling that keeps coming back, and what set it off. If one does,
+						work it through the card in <a href="#reflect" class={link}>Reflect</a>.
 					</li>
 					<li>
 						Carry anything still open over to next week, or cross it out if it no longer
 						matters.
 					</li>
-					<li>
-						Write one line: what theme keeps showing up, and what is it telling me?
-					</li>
+					<li>Write one line: what theme keeps showing up, and what is it telling me?</li>
 				</ul>
 			</div>
-			<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3 mt-4 mb-6">
-				<p class="eyebrow text-muted">Every month · 10 min</p>
-				<p class="text-ink text-base measure">
-					Turn the patterns from your weekly reviews into one intention statement:
+			<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3">
+				<h3 class="text-lg">Set next week's actions</h3>
+				<p class="text-ink text-base">
+					Write down one or two actions for next week that make the behavior easier.
 				</p>
-				<figure>
-					<blockquote class="border-l-2 border-petrol pl-5">
-						<p class="pull-quote text-ink text-xl md:text-2xl">
-							Be "Who + What" so that "Why".
-						</p>
-					</blockquote>
-					<figcaption class="text-muted text-sm mt-2 pl-5">
-						From Ryder Carroll, author of <cite>The Bullet Journal Method</cite>.
-					</figcaption>
-				</figure>
-				<div class="pl-5">
-					<p class="eyebrow text-muted mb-1">Example</p>
-					<p class="text-ink text-base measure">
-						Be a leader who lets people finish their own work so that my team grows
-						faster than I can carry it.
-					</p>
-				</div>
+				<blockquote class="border-l-2 border-petrol pl-4">
+					<p class="text-ink text-base">Tell the team I'll review each draft once, then hand it back.</p>
+				</blockquote>
 			</div>
-			<p class="text-muted text-base mt-4 measure">
-				Miss a day? Resume — don't reconstruct it. Nothing to write? That's information
-				too. Expect a pattern after six weeks, and the new behavior to feel automatic
-				after three months.
-			</p>
-			<aside class="bg-surface border-[1.5px] border-petrol rounded-[3px] p-6 mt-6 max-w-3xl">
-				<p class="eyebrow text-muted mb-2">My recommendation</p>
-				<p class="text-ink measure">
-					Buy a physical journal and a dedicated pen that is nice to write with.
-					Writing by hand slows you down just enough to actually think.
-				</p>
-				<p class="text-muted text-sm mt-3">— David</p>
-			</aside>
 		</div>
-	</section>
+		<p class="text-muted text-sm mt-4 measure">
+			The goal, the behavior that moves it and the scoreboard are adapted from <cite>The 4 Disciplines of Execution</cite>.
+		</p>
 
-	<section id="exercise-02" class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
-		<SectionHeader
-			exercise="02"
-			title="Ask for feedback. Then act on it."
-			lede="Most people never find out how they come across to others. Here's how to find out, and keep checking until it changes."
-		/>
-
-		<h3 class="text-xl mb-3">Ask about one behavior, not "how am I doing"</h3>
+		<p class="eyebrow text-muted mt-10 mb-3">Every month</p>
+		<h3 class="text-xl mb-2">Ask what others see</h3>
+		<p class="text-ink measure mb-4">
+			Your weekly count tells you whether you did it. Only other people can tell you
+			whether it showed. That's your second number.
+		</p>
 		<div class="bg-surface border-[1.5px] border-petrol rounded-[3px] p-6 mb-6">
 			<p class="text-xl md:text-2xl font-medium text-ink measure">
 				"I'm working on letting people finish their own work — I tend to step in and
@@ -216,9 +356,8 @@ const exercises = [
 				<div class="grid grid-cols-[2.5rem_1fr] gap-x-3 py-3 border-t border-rule">
 					<span class="font-mono text-sm text-muted tabular-nums">01</span>
 					<p class="text-ink text-base">
-						<span class="font-medium">Pick one behavior.</span> Specific enough that
-						people would notice it — or notice it missing. Start with a theme from
-						Exercise 01, or something you already suspect.
+						<span class="font-medium">Ask about the behavior under your intention.</span> It
+						should be specific enough that people would notice it, or notice it missing.
 					</p>
 				</div>
 				<div class="grid grid-cols-[2.5rem_1fr] gap-x-3 py-3 border-t border-rule">
@@ -263,43 +402,100 @@ const exercises = [
 				Robert Hogan, founder of Hogan Assessments.
 			</figcaption>
 		</figure>
-	</section>
 
-	<section id="exercise-03" class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
-		<SectionHeader
-			exercise="03"
-			title="Challenge your thinking. Then act on it."
-			lede="Some reactions happen faster than you can think — frustration, defensiveness, the urge to jump in. This exercise slows the moment down and replaces the reaction with one specific move."
-		/>
-		<p class="text-ink measure mb-6">
-			The following exercise is based on Albert Ellis's work with leaders.
-			He found they were rarely short on intelligence, business acumen, or
-			strategy — they broke down by turning a practical problem into an
-			emotional one. The card below runs his ABC model, the core of Rational
-			Emotive Behavior Therapy (REBT).
-		</p>
-		<RepCard />
-		<p class="text-muted mt-4 measure">
-			The goal isn't to feel nothing. It's to trade an emotion that takes over for
-			one you can work with: frustration for concern. No new
-			personality required. Just the same specific move, run the same way, until it
-			holds up under pressure.
-		</p>
-		<figure class="mt-8 max-w-3xl">
-			<blockquote class="border-l-2 border-petrol pl-5">
-				<p class="pull-quote text-ink text-xl md:text-2xl">"Practice, practice, practice."</p>
-			</blockquote>
-			<figcaption class="text-muted text-sm mt-2 pl-5">
-				Albert Ellis's favorite advice.
-			</figcaption>
-		</figure>
+		<div class="bg-surface border border-rule rounded-[3px] p-5 flex flex-col gap-3 mt-10 max-w-3xl">
+			<p class="eyebrow text-muted">Monthly · 10 min</p>
+			<h3 class="text-lg">Rewrite your intention</h3>
+			<p class="text-ink text-base">
+				Read the month's weekly lines and what people told you. Then write or rewrite
+				your intention: <em>I will… so that…</em> The first half names the behavior. The
+				second names why it matters, to you and to the people you lead.
+			</p>
+			<figure>
+				<blockquote class="border-l-2 border-petrol pl-5">
+					<p class="pull-quote text-ink text-xl md:text-2xl">
+						I will let people finish their own work so that my team grows faster than I
+						can carry it.
+					</p>
+				</blockquote>
+				<figcaption class="text-muted text-sm mt-2 pl-5">
+					Adapted from Ryder Carroll, author of <cite>The Bullet Journal Method</cite>.
+				</figcaption>
+			</figure>
+		</div>
 	</section>
 	</div>
 
 	<section class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
+		<SectionHeader title="One week, start to finish." />
+		<p class="text-muted measure -mt-6 mb-8">
+			Here's how the four steps fit together over one week, using the same delegation
+			example. It's an illustration. My own weeks, the good and the bad, are on
+			<a href="#substack" class={link}>Substack</a>.
+		</p>
+		<ol class="flex flex-col max-w-3xl">
+			<li class="grid grid-cols-1 md:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-4 border-t border-rule">
+				<p class="eyebrow text-muted pt-1">Day 1 · Record</p>
+				<div class="flex flex-col gap-2 text-ink text-base">
+					<p>Intention at the top: <em>I will let people finish their own work so that my team grows faster than I can carry it.</em></p>
+					<p>Behavior under it: <em>Send work back with a note instead of fixing it myself.</em></p>
+					<p>Logged at midday: <em>Frustrated when the report came back late.</em> · <em>Fixed it myself before the meeting.</em></p>
+				</div>
+			</li>
+			<li class="grid grid-cols-1 md:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-4 border-t border-rule">
+				<p class="eyebrow text-muted pt-1">Day 1 · Evening</p>
+				<div class="flex flex-col gap-2 text-ink text-base">
+					<p>
+						Reflect: the frustration is still there, so it goes through the card. A:
+						<em>The report came back late, with a mistake in it.</em> The demand:
+						<em>They must take this as seriously as I do.</em> The feeling to aim for:
+						concern, not frustration.
+					</p>
+					<p>Refine. Stop: <em>Took the report back and fixed it myself. Told myself it was faster.</em></p>
+					<p>Start: <em>Send it back with one clear note on what needs fixing.</em></p>
+				</div>
+			</li>
+			<li class="grid grid-cols-1 md:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-4 border-t border-rule">
+				<p class="eyebrow text-muted pt-1">Days 2 to 6</p>
+				<div class="flex flex-col gap-2 text-ink text-base">
+					<p>Day 3: another draft comes back with a mistake. Logged: <em>Sent it back with a note. Uneasy, but I didn't fix it.</em></p>
+					<p>Day 5, Continue: <em>Let the team run the project meeting.</em></p>
+				</div>
+			</li>
+			<li class="grid grid-cols-1 md:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-4 border-t border-b border-rule">
+				<p class="eyebrow text-muted pt-1">Day 7 · Respond</p>
+				<div class="flex flex-col gap-2 text-ink text-base">
+					<p>What I did: the new behavior on 4 of 5 working days.</p>
+					<p>Stop circled: <em>Fixed it myself</em> shows up twice, which is not yet a pattern.</p>
+					<p>Theme: <em>I step in when I'm short on time.</em></p>
+					<p>Next week's action: <em>Tell the team I'll review each draft once, then hand it back.</em></p>
+					<p>At the end of the month, ask three people whether they've seen a difference.</p>
+				</div>
+			</li>
+		</ol>
+		<p class="text-ink measure mt-6">
+			That's the whole practice: a few minutes a day, one number a week, one question a
+			month.
+		</p>
+		<p class="text-muted text-base mt-6 measure">
+			Miss a day? Resume — don't reconstruct it. Nothing to write? That's information
+			too. Expect a pattern after six weeks, and the new behavior to feel automatic
+			after three months.
+		</p>
+		<aside class="bg-surface border-[1.5px] border-petrol rounded-[3px] p-6 mt-6 max-w-3xl">
+			<p class="eyebrow text-muted mb-2">My recommendation</p>
+			<p class="text-ink measure">
+				Buy a physical journal and a dedicated pen that is nice to write with.
+				Writing by hand slows you down just enough to actually think.
+			</p>
+			<p class="text-muted text-sm mt-3">— David</p>
+		</aside>
+	</section>
+
+	<section id="substack" class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
 		<SectionHeader
 			title="Follow along on Substack"
-			lede="Most weeks, I'll post how the exercises went for me — what a colleague said, what showed up in my journal, what I changed."
+			lede="Most weeks, I'll post how the practice is going for me: what showed up in my journal, what people told me, what I changed."
 		/>
 		<a
 			href="https://substack.com/@leadfromthehip"
