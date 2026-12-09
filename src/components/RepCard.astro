@@ -1,96 +1,87 @@
 ---
+const rows = [
+	{
+		code: "G",
+		label: "Goal",
+		prompt: "What was I trying to accomplish?",
+		example: "Let people finish their own work.",
+	},
+	{
+		code: "C",
+		label: "Consequences",
+		prompt: "What am I feeling, and what am I about to do?",
+		example: "Frustration, and the urge to step in and fix it myself.",
+	},
+	{
+		code: "A",
+		label: "Activating Event",
+		prompt: "What happened, as a camera would see it?",
+		example: "The report came back late with a mistake in it.",
+	},
+	{
+		code: "B",
+		label: "Beliefs",
+		prompt: "What do I prefer, and what am I demanding?",
+		prefer: "I want this done right the first time.",
+		demand: "They must take this as seriously as I do.",
+	},
+	{
+		code: "D",
+		label: "Disputing",
+		prompt: "Where is the proof? Is it awful, or just inconvenient?",
+		example:
+			"There is no rule that they must care as much as I do. A fixable mistake is inconvenient, not awful.",
+	},
+	{
+		code: "E",
+		label: "Effective Thinking",
+		prompt: "What is a truer way to see it?",
+		example:
+			"Mistakes in delegated work are normal. My job is to develop people, not to fix every first draft.",
+	},
+	{
+		code: "F",
+		label: "Feeling & Action",
+		prompt: "What do I want to feel and do instead?",
+		example:
+			"Concern, not frustration. Point out the error clearly and give them 24 hours to fix it.",
+	},
+];
 ---
-<div class="bg-surface border border-rule rounded-[3px] p-6">
-	<h3 class="text-xl font-medium text-ink mb-1">Challenge your thinking — Delegation</h3>
-	<p class="text-muted text-base mb-4">
-		Your goal is already at the top of your page. In the moment, start with C.
-	</p>
-	<dl class="flex flex-col gap-4">
-		<div>
-			<dt class="eyebrow text-muted mb-1">G · Goal</dt>
-			<dd class="text-ink">
-				<span class="block text-muted text-base italic mb-1">
-					What was I trying to accomplish?
-				</span>
-				Let people finish their own work.
-			</dd>
-		</div>
-		<div>
-			<dt class="eyebrow text-muted mb-1">C · Consequences</dt>
-			<dd class="text-ink">
-				<span class="block text-muted text-base italic mb-1">
-					What am I feeling? What am I about to do, or avoid?
-				</span>
-				A flash of frustration, and the urge to step in and take the work
-				back right now.
-			</dd>
-		</div>
-		<div>
-			<dt class="eyebrow text-muted mb-1">A · Activating Event</dt>
-			<dd class="text-ink">
-				<span class="block text-muted text-base italic mb-1">
-					What just happened, as a camera would see it?
-				</span>
-				A task I delegated has a mistake in it.
-			</dd>
-		</div>
-		<div>
-			<dt class="eyebrow text-muted mb-1">B · Beliefs</dt>
-			<dd class="text-ink flex flex-col gap-2">
-				<span class="block text-muted text-base italic">
-					What do I prefer? What am I demanding?
-				</span>
-				<p>
-					<span class="font-medium">Prefer — keep it:</span> I'd like this to go
-					right the first time. Mistakes cost us time and reflect on my team.
-				</p>
-				<p>
-					<span class="font-medium">Demand — dispute it:</span> They must take this
-					as seriously as I do. If it goes wrong, it's awful, and it proves I'm a
-					bad manager.
-				</p>
-			</dd>
-		</div>
-		<div>
-			<dt class="eyebrow text-muted mb-1">D · Disputing</dt>
-			<dd class="text-ink">
-				<ul class="text-muted text-base italic mb-2 flex flex-col">
-					<li>Is it awful, or just inconvenient?</li>
-					<li>Can I actually stand it?</li>
-					<li>Does one mistake make them — or me — a bad person?</li>
-					<li>Who says it must not happen?</li>
-				</ul>
-				Nothing says they must care exactly as much as I do. A fixable mistake is
-				inconvenient, not awful, and I can stand it. One miss doesn't make them a
-				bad employee or me a bad leader.
-			</dd>
-		</div>
-		<div>
-			<dt class="eyebrow text-muted mb-1">E · Effective Thinking</dt>
-			<dd class="text-ink">
-				<span class="block text-muted text-base italic mb-1">
-					What's a truer way to see it?
-				</span>
-				I still want it done right. But mistakes in delegated work are normal and
-				fixable, and my job is to develop people, not to guarantee perfect first
-				drafts.
-			</dd>
-		</div>
-		<div>
-			<dt class="eyebrow text-muted mb-1">F · Feeling &amp; Practice</dt>
-			<dd class="text-ink">
-				<span class="block text-muted text-base italic mb-1">
-					What do I want to feel instead? What will I do right now?
-				</span>
-				Concern, not frustration. I take ten seconds to picture myself handling
-				it calmly. Then I have a brief, specific conversation about what needs
-				correcting and why, and I'm clear about the standard. I give them 24 hours
-				to fix it — and I don't check in before then.
-			</dd>
-		</div>
+<div class="bg-surface border border-rule rounded-[3px] p-6 md:p-8">
+	<div class="pb-5 border-b border-rule">
+		<h3 class="text-xl text-ink mb-1">The 3-minute exercise (GCABDEF)</h3>
+		<p class="text-muted text-base measure">
+			Start with C in the moment. Example: a task that you delegated comes back
+			with a mistake.
+		</p>
+	</div>
+	<dl class="divide-y divide-rule">
+		{rows.map((row) => (
+			<div class="grid grid-cols-1 md:grid-cols-[12.5rem_1fr] gap-x-6 gap-y-1.5 py-4">
+				<dt class="eyebrow text-muted pt-1">
+					<span class="text-brass font-semibold">{row.code}</span> · {row.label}
+				</dt>
+				<dd class="text-ink text-base flex flex-col gap-1.5">
+					<span class="text-muted italic">{row.prompt}</span>
+					{row.prefer && row.demand ? (
+						<div class="flex flex-col gap-1">
+							<p>
+								<span class="font-medium">Prefer:</span> {row.prefer}
+							</p>
+							<p>
+								<span class="font-medium">Demand:</span> {row.demand}
+							</p>
+						</div>
+					) : (
+						<p>{row.example}</p>
+					)}
+				</dd>
+			</div>
+		))}
 	</dl>
-	<p class="text-muted text-sm mt-5 pt-4 border-t border-rule">
-		G through E come from Ellis. The new feeling in F comes from Michael Edelstein;
-		the practice step is added here.
+	<p class="text-muted text-sm pt-4 border-t border-rule">
+		Albert Ellis created steps G through E. Michael Edelstein added the new
+		feeling in step F.
 	</p>
 </div>
