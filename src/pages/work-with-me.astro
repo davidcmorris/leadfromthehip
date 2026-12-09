@@ -7,15 +7,15 @@ const bookingUrl = "https://calendar.app.google/VMSWBtEeNv131AxA6";
 const measures = [
 	{
 		name: "What you do",
-		what: "Did you run the planned move instead of the old reaction?",
+		what: "Did you follow through on your two leading indicators and weekly commitments?",
 		who: "You",
-		when: "Weekly, one line on your scoreboard",
+		when: "Weekly, on your scoreboard",
 	},
 	{
 		name: "What others see",
-		what: "How often do they see the problem, 1–5?",
-		who: "Your boss, peers and direct reports",
-		when: "Day 0 and day 90",
+		what: "How much did those two behaviors change (-3 to +3), should you do less, the same, or more (-3 to +3), and overall effectiveness (1–10)?",
+		who: "Your boss, peers, and direct reports",
+		when: "Day 0 and month 6",
 	},
 ];
 ---
@@ -44,25 +44,27 @@ const measures = [
 				<div>
 					<p class="font-medium text-ink mb-1">List your problems.</p>
 					<p class="text-ink text-base measure">
-						List every problem at work you want help with, and what you'd want
-						instead. Send the list to your boss, peers and direct reports, and ask two
+						List every problem at work that you want help with, and what you want
+						instead. Send the list to your boss, peers, and direct reports, and ask two
 						things:{" "}
 						<em>If everything else stayed the same, which one change would make the
-						biggest difference?</em> and <em>How often do you see this now?</em> You
-						also take the Hogan Assessment (about an hour).
+						biggest difference?</em> and <em>How effective am I as a leader overall, on
+						a scale of 1 to 10 where 5 is adequate and 10 is outstanding?</em> You also
+						take the Hogan Assessment (about an hour).
 					</p>
 				</div>
 			</li>
 			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
 				<span class="font-mono text-sm text-muted">Week 1</span>
 				<div>
-					<p class="font-medium text-ink mb-1">Debrief and pick one.</p>
+					<p class="font-medium text-ink mb-1">Debrief and set your WIG.</p>
 					<p class="text-ink text-base measure">
 						Ninety minutes. We put your Hogan results next to what your people said and
 						pick the one problem that matters most and is within your control. We turn
-						it into one Wildly Important Goal (WIG), identify your leading indicators,
-						set your first weekly commitments, and build a simple scoreboard that you
-						update each week.
+						it into one Wildly Important Goal (WIG): from what you do now to what you
+						want instead. Then we define two observable behaviors as your leading
+						indicators, set your first weekly commitments, and build a simple scoreboard
+						that you update each week.
 					</p>
 				</div>
 			</li>
@@ -71,19 +73,34 @@ const measures = [
 				<div>
 					<p class="font-medium text-ink mb-1">Check-ins.</p>
 					<p class="text-ink text-base measure">
-						Forty-five minutes each. We review your scoreboard, check your leading
+						Forty-five minutes each. We review your scoreboard, check your two leading
 						indicators, and set your next weekly commitments. Email me any time in
 						between.
 					</p>
 				</div>
 			</li>
-			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-b border-rule">
+			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
 				<span class="font-mono text-sm text-muted">Week 12</span>
+				<div>
+					<p class="font-medium text-ink mb-1">Ninety-day review.</p>
+					<p class="text-ink text-base measure">
+						Forty-five minutes. We look at your two leading indicators and your
+						scoreboard to see whether you are making progress and adjust what needs to
+						change. From there, you run the practice on your own for another three
+						months so the people around you have time to see the new behavior
+						consistently.
+					</p>
+				</div>
+			</li>
+			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-b border-rule">
+				<span class="font-mono text-sm text-muted">Month 6</span>
 				<div>
 					<p class="font-medium text-ink mb-1">Re-measure.</p>
 					<p class="text-ink text-base measure">
-						The same people answer the same question. We compare day 0 to day 90, and
-						you decide what's next.
+						We go back to the same people. They rate how much those two behaviors
+						changed since Day 0 (-3 much worse to +3 much better), whether you should
+						do less, the same, or more (-3 to +3), and your overall effectiveness again
+						on the 1–10 scale. We compare Day 0 to Month 6, and you decide what is next.
 					</p>
 				</div>
 			</li>
@@ -130,20 +147,24 @@ const measures = [
 		</table>
 		<div class="measure flex flex-col gap-4 text-ink">
 			<p>
-				The first is your goal, because it's within your power. The second is the
-				proof — the gap between how you see yourself and how others
-				describe you, narrowing or not.
+				The first is your lead measure, because it is within your control. The
+				second is your lag measure — whether the people around you actually see a
+				difference. We keep their ratings separate from your own self-rating.
 			</p>
-			<p>You ask the people around you twice. That's it.</p>
+			<p>You ask the people around you twice: at Day 0 and at Month 6. That's it.</p>
+			<p class="text-muted text-sm">
+				The follow-up ratings are adapted from Robert Kaiser's method for
+				evaluating coaching.
+			</p>
 		</div>
 	</section>
 
 	<section class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
 		<h2 class="text-2xl md:text-3xl mb-2">Pricing and payment</h2>
 		<p class="text-muted measure mb-6">
-			Priced per ninety-day cycle, because the cycle is what ends in a measurement.
-			After the call I send a statement of work with a fixed price for the cycle. No
-			hourly billing.
+			Priced per ninety-day coaching cycle, with the six-month re-measure
+			included. After the call I send a statement of work with a fixed price for
+			the cycle. No hourly billing.
 		</p>
 		<div class="overflow-x-auto">
 			<table class="w-full text-left text-base border-collapse">
@@ -195,7 +216,7 @@ const measures = [
 				<li>Log your practice on your scoreboard in at least 10 of the 12 weeks.</li>
 			</ul>
 			<p>
-				What people say at day 90 has no bearing on it — the work is within your
+				What people say at month 6 has no bearing on it — the work is within your
 				power; what other
 				people notice isn't.
 			</p>
@@ -213,7 +234,7 @@ const measures = [
 				front — I pay Hogan before your report runs.
 			</p>
 			<p>
-				Payment comes first on purpose. It's the first commitment, and it keeps the day-90
+				Payment comes first on purpose. It's the first commitment, and it keeps the six-month
 				numbers honest: nobody has a reason to see progress that isn't there.
 			</p>
 		</div>
@@ -249,16 +270,17 @@ const measures = [
 			<div>
 				<h3 class="text-lg mb-1">How much of my time does this take?</h3>
 				<p class="text-ink text-base">
-					About five hours of sessions across ninety days: the assessment (an hour, on
-					your own), the debrief (ninety minutes), three forty-five-minute check-ins, and
-					a closing review. Between sessions, plan on about ten minutes a day for your
+					About five and a half hours of sessions across the engagement: the
+					assessment (an hour, on your own), the debrief (ninety minutes), three
+					forty-five-minute check-ins, a ninety-day review, and a brief six-month
+					debrief once the follow-up ratings come back. Between sessions, plan on about ten minutes a day for your
 					journal, fifteen minutes a week for your review and scoreboard, and ten minutes
 					a month for your intention statement. The practice itself happens in the moment,
 					at work — it doesn't need its own block on your calendar.
 				</p>
 			</div>
 			<div>
-				<h3 class="text-lg mb-1">What if the ninety-day measure shows nothing changed?</h3>
+				<h3 class="text-lg mb-1">What if the six-month measure shows nothing changed?</h3>
 				<p class="text-ink text-base">
 					Then it shows nothing changed, and you find out from data instead of from a
 					feeling. That is the point of including it. Your practice deposit doesn't depend on
