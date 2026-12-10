@@ -3,21 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Hero from "../components/Hero.astro";
 
 const bookingUrl = "https://calendar.app.google/VMSWBtEeNv131AxA6";
-
-const measures = [
-	{
-		name: "What you do",
-		what: "Did you follow through on your two leading indicators and weekly commitments?",
-		who: "You",
-		when: "Weekly, on your scoreboard",
-	},
-	{
-		name: "What others see",
-		what: "How much did those two behaviors change (-3 to +3), should you do less, the same, or more (-3 to +3), and overall effectiveness (1–10)?",
-		who: "Your boss, peers, and direct reports",
-		when: "Day 0 and month 6",
-	},
-];
 ---
 <BaseLayout
 	title="Work with me — Rep Leadership"
@@ -34,80 +19,68 @@ const measures = [
 	<section class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
 		<h2 class="text-2xl md:text-3xl mb-2">How it works</h2>
 		<p class="text-muted measure mb-6">
-			The sessions matter less than what you do between them. My job is to point you
-			at what's driving the problem, help you design the new behavior, and keep the score
-			honest.
+			The sessions matter less than what you do between them. We run the
+			engagement through <cite>The 4 Disciplines of Execution</cite> (4DX) by
+			Chris McChesney, Sean Covey, and Jim Huling: one clear goal, the behaviors
+			that lead to it, a visible scoreboard, and regular accountability.
 		</p>
 		<ol class="flex flex-col mb-6">
 			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
-				<span class="font-mono text-sm text-muted">Week 0</span>
+				<span class="font-mono text-sm text-muted">Discipline 1</span>
 				<div>
-					<p class="font-medium text-ink mb-1">List your problems.</p>
+					<p class="font-medium text-ink mb-1">Focus on the Wildly Important.</p>
 					<p class="text-ink text-base measure">
-						List every problem at work that you want help with, and what you want
-						instead. Send the list to your boss, peers, and direct reports, and ask two
-						things:{" "}
-						<em>If everything else stayed the same, which one change would make the
-						biggest difference?</em> and <em>How effective am I as a leader overall, on
-						a scale of 1 to 10 where 5 is adequate and 10 is outstanding?</em>
+						You list the problems at work that you want help with and ask your
+						boss, peers, and direct reports which one change would make the biggest
+						difference. In our ninety-minute kickoff session, we pick the one
+						problem that matters most and is within your control, and turn it into
+						one Wildly Important Goal (WIG): from what you do now to what you want
+						instead.
+					</p>
+				</div>
+			</li>
+			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
+				<span class="font-mono text-sm text-muted">Discipline 2</span>
+				<div>
+					<p class="font-medium text-ink mb-1">Act on Lead Measures.</p>
+					<p class="text-ink text-base measure">
+						Next, we define the specific, observable behaviors that you control and
+						that lead to your WIG. These are your lead measures — the daily and
+						weekly actions that you can practice in real meetings and conversations.
 					</p>
 					<p class="text-ink text-base measure mt-3">
-						<strong>Optional: the Hogan Assessment (about an hour).</strong> Most tests
-						show how you see yourself. Hogan predicts how other people are likely to see
-						you at work — at your best, when you overuse a strength under stress or
-						fatigue, and what matters most to you. Add it if you want a clearer look at
-						your blind spots alongside what your people say.
+						<strong>Optional: the Hogan Assessment (about an hour).</strong> Most
+						tests show how you see yourself. Hogan predicts how other people are
+						likely to see you at work — at your best, when you overuse a strength
+						under stress or fatigue, and what matters most to you. If you add it, we
+						get a clearer look at your blind spots so we can refine your lead
+						measures before you start.
 					</p>
 				</div>
 			</li>
 			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
-				<span class="font-mono text-sm text-muted">Week 1</span>
+				<span class="font-mono text-sm text-muted">Discipline 3</span>
 				<div>
-					<p class="font-medium text-ink mb-1">Debrief and set your WIG.</p>
+					<p class="font-medium text-ink mb-1">Keep a Compelling Scoreboard.</p>
 					<p class="text-ink text-base measure">
-						Ninety minutes. We look at what your people said, along with your Hogan
-						results if you took the assessment, and pick the one problem that matters
-						most and is within your control. We turn
-						it into one Wildly Important Goal (WIG): from what you do now to what you
-						want instead. Then we define two observable behaviors as your leading
-						indicators, set your first weekly commitments, and build a simple scoreboard
-						that you update each week.
-					</p>
-				</div>
-			</li>
-			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
-				<span class="font-mono text-sm text-muted">Weeks 3, 6 and 9</span>
-				<div>
-					<p class="font-medium text-ink mb-1">Check-ins.</p>
-					<p class="text-ink text-base measure">
-						Forty-five minutes each. We review your scoreboard, check your two leading
-						indicators, and set your next weekly commitments. Email me any time in
-						between.
-					</p>
-				</div>
-			</li>
-			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-rule">
-				<span class="font-mono text-sm text-muted">Week 12</span>
-				<div>
-					<p class="font-medium text-ink mb-1">Ninety-day review.</p>
-					<p class="text-ink text-base measure">
-						Forty-five minutes. We look at your two leading indicators and your
-						scoreboard to see whether you are making progress and adjust what needs to
-						change. From there, you run the practice on your own for another three
-						months so the people around you have time to see the new behavior
-						consistently.
+						We build one simple scoreboard where you track your lead measures each
+						week. At a glance, you can tell whether you are following through on the
+						new behavior or slipping back into old habits.
 					</p>
 				</div>
 			</li>
 			<li class="grid grid-cols-1 md:grid-cols-[9rem_1fr] gap-x-4 gap-y-1 py-4 border-t border-b border-rule">
-				<span class="font-mono text-sm text-muted">Month 6</span>
+				<span class="font-mono text-sm text-muted">Discipline 4</span>
 				<div>
-					<p class="font-medium text-ink mb-1">Re-measure.</p>
+					<p class="font-medium text-ink mb-1">Create a Cadence of Accountability.</p>
 					<p class="text-ink text-base measure">
-						We go back to the same people. They rate how much those two behaviors
-						changed since Day 0 (-3 much worse to +3 much better), whether you should
-						do less, the same, or more (-3 to +3), and your overall effectiveness again
-						on the 1–10 scale. We compare Day 0 to Month 6, and you decide what is next.
+						Each week, you make one or two commitments that keep your lead measures
+						on track. We meet for forty-five minutes at weeks 3, 6, and 9 to review
+						your scoreboard, work through what got in the way, and set your next
+						commitments, with email support in between. At week 12, we review your
+						progress and adjust what needs to change. From there, you run the
+						practice on your own for another three months. At month 6, we go back to
+						the same people to see whether they notice a difference.
 					</p>
 				</div>
 			</li>
@@ -116,54 +89,6 @@ const measures = [
 			List everything. Work one thing at a time. The rest of the list waits for the
 			next cycle.
 		</p>
-	</section>
-
-	<section class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
-		<h2 class="text-2xl md:text-3xl mb-2">Two kinds of numbers</h2>
-		<p class="text-muted measure mb-6">
-			You control the first kind. The second tells you whether it worked.
-		</p>
-		<dl class="md:hidden flex flex-col mb-6">
-			{measures.map((m) => (
-				<div class="py-4 border-t border-rule last:border-b">
-					<dt class="font-medium text-ink mb-1">{m.name}</dt>
-					<dd class="text-ink">{m.what}</dd>
-					<dd class="text-muted text-sm mt-1">{m.who} · {m.when}</dd>
-				</div>
-			))}
-		</dl>
-		<table class="hidden md:table w-full text-left text-base border-collapse mb-6">
-			<thead>
-				<tr class="border-b border-rule-strong">
-					<th class="py-3 pr-4"><span class="sr-only">Measure</span></th>
-					<th class="eyebrow text-muted font-medium py-3 pr-4">What it is</th>
-					<th class="eyebrow text-muted font-medium py-3 pr-4">Who reports it</th>
-					<th class="eyebrow text-muted font-medium py-3">When</th>
-				</tr>
-			</thead>
-			<tbody class="text-ink">
-				{measures.map((m) => (
-					<tr class="border-b border-rule">
-						<th scope="row" class="font-medium py-3 pr-4 align-top whitespace-nowrap">{m.name}</th>
-						<td class="py-3 pr-4 align-top">{m.what}</td>
-						<td class="py-3 pr-4 align-top">{m.who}</td>
-						<td class="py-3 align-top">{m.when}</td>
-					</tr>
-				))}
-			</tbody>
-		</table>
-		<div class="measure flex flex-col gap-4 text-ink">
-			<p>
-				The first is your lead measure, because it is within your control. The
-				second is your lag measure — whether the people around you actually see a
-				difference. We keep their ratings separate from your own self-rating.
-			</p>
-			<p>You ask the people around you twice: at Day 0 and at Month 6. That's it.</p>
-			<p class="text-muted text-sm">
-				The follow-up ratings are adapted from Robert Kaiser's method for
-				evaluating coaching.
-			</p>
-		</div>
 	</section>
 
 	<section class="max-w-[1080px] mx-auto px-6 py-12 border-t border-rule">
