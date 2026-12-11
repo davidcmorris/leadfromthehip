@@ -1,38 +1,44 @@
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,wght@0,500;1,500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,500;1,500&display=swap");
 @import "tailwindcss";
 
 :root {
-	--paper: #F1F5F4;
+	--paper: #F4F5F6;
 	--surface: #FFFFFF;
-	--surface-2: #E9EFEE;
-	--ink: #152529;
-	--muted: #566B70;
-	--faint: #8A9B9E;
-	--rule: #D6E0DE;
-	--rule-strong: #B9C8C6;
-	--petrol: #0C6B67;
-	--petrol-soft: #D8EAE8;
-	--brass: #9E6518;
-	--brass-soft: #F2E6D2;
-	--flag: #9C3A3D;
-	--flag-soft: #F3DEDE;
+	--surface-2: #EAECEF;
+	--ink: #111315;
+	--muted: #525860;
+	--faint: #7A828C;
+	--rule: #DCE0E5;
+	--rule-strong: #BFC5CC;
+	--petrol: #15803D;
+	--petrol-soft: #E8F5EC;
+	--brand: #22C55E;
+	--brand-ink: #111315;
+	--logo-grey: #CBD5E1;
+	--brass: #15803D;
+	--brass-soft: #E8F5EC;
+	--flag: #B91C1C;
+	--flag-soft: #FEE2E2;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--paper: #0C1517;
-		--surface: #121E20;
-		--surface-2: #182629;
-		--ink: #E2EAE9;
-		--muted: #94A8AA;
-		--faint: #6C8083;
-		--rule: #233335;
-		--rule-strong: #33474A;
-		--petrol: #4CBAB2;
-		--petrol-soft: #123230;
-		--brass: #D9A257;
-		--brass-soft: #2E2415;
-		--flag: #DE8083;
+		--paper: #0D0F11;
+		--surface: #15181C;
+		--surface-2: #1D2127;
+		--ink: #F0F2F4;
+		--muted: #9BA3AE;
+		--faint: #6E7681;
+		--rule: #262B32;
+		--rule-strong: #383F48;
+		--petrol: #4ADE80;
+		--petrol-soft: #112217;
+		--brand: #22C55E;
+		--brand-ink: #0D0F11;
+		--logo-grey: #64748B;
+		--brass: #4ADE80;
+		--brass-soft: #112217;
+		--flag: #F87171;
 		--flag-soft: #31191A;
 	}
 }
@@ -48,6 +54,9 @@
 	--color-rule-strong: var(--rule-strong);
 	--color-petrol: var(--petrol);
 	--color-petrol-soft: var(--petrol-soft);
+	--color-brand: var(--brand);
+	--color-brand-ink: var(--brand-ink);
+	--color-logo-grey: var(--logo-grey);
 	--color-brass: var(--brass);
 	--color-brass-soft: var(--brass-soft);
 	--color-flag: var(--flag);

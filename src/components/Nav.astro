@@ -14,10 +14,27 @@ const links = [
 	<nav class="max-w-[1080px] mx-auto px-6 py-2 flex items-center justify-between gap-x-4 gap-y-0 flex-wrap">
 		<a
 			href="/"
-			class="flex items-center gap-2 py-2 text-ink no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol rounded-sm"
+			class="flex items-center gap-2.5 py-2 text-ink no-underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol rounded-sm"
 		>
-			<span aria-hidden="true" class="font-mono font-medium text-petrol">[X]</span>
-			<span class="font-semibold tracking-tight">Rep Leadership</span>
+			<svg
+				aria-hidden="true"
+				width="32"
+				height="30"
+				viewBox="0 0 38 36"
+				fill="none"
+				xmlns="http://www.w3.org/2000/svg"
+				class="shrink-0"
+			>
+				<path d="M10 2H2V34H10V30.5H5.5V5.5H10V2Z" fill="currentColor" />
+				<path d="M28 2H36V34H28V30.5H32.5V5.5H28V2Z" fill="currentColor" />
+				<polygon points="9.5,28.5 14.2,28.5 28.5,7.5 23.8,7.5" fill="currentColor" />
+				<polygon points="9.5,7.5 14.2,7.5 17.8,12.8 15.4,16.2" fill="var(--brand)" />
+				<polygon points="28.5,28.5 23.8,28.5 20.2,23.2 22.6,19.8" fill="var(--logo-grey)" />
+			</svg>
+			<span class="flex items-baseline gap-1.5 leading-none uppercase">
+				<span class="text-lg font-bold tracking-tight">Rep</span>
+				<span class="text-[0.875rem] font-medium tracking-[0.07em]">Leadership</span>
+			</span>
 		</a>
 		<ul class="flex items-center gap-6 flex-wrap">
 			{links.map((link) => (
