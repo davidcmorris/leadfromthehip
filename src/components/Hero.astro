@@ -22,7 +22,7 @@ const { eyebrow, standfirst, primaryCta, secondaryCta } = Astro.props;
 			{primaryCta && (
 				<a
 					href={primaryCta.href}
-					class="bg-brand text-brand-ink px-5 py-3 rounded-[3px] font-semibold hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
+					class="bg-btn text-btn-ink px-5 py-3 rounded-[3px] font-medium hover:bg-btn-hover transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
 				>
 					{primaryCta.label}
 				</a>

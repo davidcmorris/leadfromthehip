@@ -13,7 +13,9 @@
 	--petrol: #15803D;
 	--petrol-soft: #E8F5EC;
 	--brand: #22C55E;
-	--brand-ink: #111315;
+	--btn: #3A4048;
+	--btn-hover: #111315;
+	--btn-ink: #FFFFFF;
 	--logo-grey: #CBD5E1;
 	--brass: #15803D;
 	--brass-soft: #E8F5EC;
@@ -34,7 +36,9 @@
 		--petrol: #4ADE80;
 		--petrol-soft: #112217;
 		--brand: #22C55E;
-		--brand-ink: #0D0F11;
+		--btn: #D4D8DE;
+		--btn-hover: #F0F2F4;
+		--btn-ink: #0D0F11;
 		--logo-grey: #64748B;
 		--brass: #4ADE80;
 		--brass-soft: #112217;
@@ -55,7 +59,9 @@
 	--color-petrol: var(--petrol);
 	--color-petrol-soft: var(--petrol-soft);
 	--color-brand: var(--brand);
-	--color-brand-ink: var(--brand-ink);
+	--color-btn: var(--btn);
+	--color-btn-hover: var(--btn-hover);
+	--color-btn-ink: var(--btn-ink);
 	--color-logo-grey: var(--logo-grey);
 	--color-brass: var(--brass);
 	--color-brass-soft: var(--brass-soft);
