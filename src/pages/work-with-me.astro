@@ -229,9 +229,11 @@ const bookingUrl = "https://calendar.app.google/VMSWBtEeNv131AxA6";
 		</p>
 		<a
 			href={bookingUrl}
+			target="_blank"
+			rel="noopener noreferrer"
 			class="inline-block bg-btn text-btn-ink px-5 py-3 rounded-[3px] font-medium hover:bg-btn-hover transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
 		>
-			Book a call →
+			Book a call →<span class="sr-only"> (opens in a new tab)</span>
 		</a>
 	</section>
 </BaseLayout>

@@ -10,6 +10,7 @@ interface Props {
 	secondaryCta?: CTA;
 }
 const { eyebrow, standfirst, primaryCta, secondaryCta } = Astro.props;
+const isExternal = (href: string) => href.startsWith("http");
 ---
 <section class="max-w-[1080px] mx-auto px-6 pt-16 pb-12">
 	{eyebrow && <p class="eyebrow text-muted mb-4">{eyebrow}</p>}
@@ -22,17 +23,27 @@ const { eyebrow, standfirst, primaryCta, secondaryCta } = Astro.props;
 			{primaryCta && (
 				<a
 					href={primaryCta.href}
+					target={isExternal(primaryCta.href) ? "_blank" : undefined}
+					rel={isExternal(primaryCta.href) ? "noopener noreferrer" : undefined}
 					class="bg-btn text-btn-ink px-5 py-3 rounded-[3px] font-medium hover:bg-btn-hover transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
 				>
 					{primaryCta.label}
+					{isExternal(primaryCta.href) && (
+						<span class="sr-only"> (opens in a new tab)</span>
+					)}
 				</a>
 			)}
 			{secondaryCta && (
 				<a
 					href={secondaryCta.href}
+					target={isExternal(secondaryCta.href) ? "_blank" : undefined}
+					rel={isExternal(secondaryCta.href) ? "noopener noreferrer" : undefined}
 					class="border border-rule-strong text-ink px-5 py-3 rounded-[3px] font-medium hover:border-petrol hover:text-petrol focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-petrol"
 				>
 					{secondaryCta.label}
+					{isExternal(secondaryCta.href) && (
+						<span class="sr-only"> (opens in a new tab)</span>
+					)}
 				</a>
 			)}
 		</div>
